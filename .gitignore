@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Large data/cache — regeneratable
+data/cache/
+data/train.jsonl
+data/valid.jsonl
+
+# Keep data/testset.jsonl and data/runs/ (eval results)
+
+# Model adapter weights (large safetensors)
+adapters/**/*.safetensors
+
+# Keep adapter_config.json and train.log
+
+# HuggingFace model cache
+.cache/
+
+# FPGA/simulation artifacts unrelated to this project
+dump.vcd
+*.ppm
+*.mem
+*.dat
+resp_z
+parser.out
+parsetab.py
+REG_MEM.txt
+nohup.out
+
+# macOS
+.DS_Store
+
+# Build log (regeneratable)
+data/build_log.txt
+
+# Unknown project files
+.fred
+
+# VerilogEval benchmark data (large, downloaded)
+data/verilogeval/
+
+# Windows-path stray file
+D:\\*
