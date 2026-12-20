@@ -9,103 +9,73 @@
 | Base 7B | 0.599 (223/372) | 0.509 |
 | FT 7B (200 iters) | 0.599 (223/372) | 0.434 |
 | FT 7B (600 iters) | 0.710 (264/372) | 0.661 |
+| Claude Opus 4.8 (372/372) | 0.960 (357/372) | 0.943 |
 
 ---
 
-# Qwen2.5-Coder-7B Results
+# Feedback-Loop Results (FT 7B 600-iter)
 
-## 7B Overview
+> **Note:** `errors+mismatch` mode gives the model the number of mismatched simulation
+> output vectors — this is **testbench information** and is NOT comparable to plain pass@1.
 
-| Metric | Base 7B | FT 7B (200 iters) | FT 7B (600 iters) | Δ vs base |
-|--------|---------|-------------------|-------------------|-----------|
-| pass@1 (micro) | 0.599 (223/372) | 0.599 (223/372) | 0.710 (264/372) | +0.111 |
-| pass@1 (macro-avg) | 0.509 | 0.434 | 0.661 | +0.152 |
+| Model | Feedback | pass@1 | pass@3 | Δ improvement |
+|-------|----------|--------|--------|--------------|
+| FT 7B (600 iters) | none (baseline) | 0.710 (264/372) | — | — |
+| Base 7B | none (baseline) | 0.599 (223/372) | — | — |
+| FT 1.5B (600 iters) | none (baseline) | 0.618 (230/372) | — | — |
+| FT 7B 600 (partial 305/372) | errors | 0.764 | 0.770 | +0.007 |
+| FT 7B 600 | errors+mismatch ⚠️ | (pending) | (pending) | — |
+| Base 7B | errors | (pending) | (pending) | — |
+| FT 1.5B | errors | (pending) | (pending) | — |
 
-## 7B Failure Breakdown
+## Per-Operator Feedback Results
 
-| Category | Base 7B | FT 7B (200 iters) | FT 7B (600 iters) |
-|----------|---------|-------------------|-------------------|
-| no_code | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) |
-| compile_fail | 15 (4.0%) | 0 (0.0%) | 2 (0.5%) |
-| identical | 11 (3.0%) | 131 (35.2%) | 56 (15.1%) |
-| sim_fail | 123 (33.1%) | 18 (4.8%) | 50 (13.4%) |
-| pass | 223 (59.9%) | 223 (59.9%) | 264 (71.0%) |
+### FT 7B 600-iter + feedback=errors (305/372 examples)
+
+| Operator | Holdout | pass@1 | pass@3 | Δ |
+|----------|---------|--------|--------|---|
+| flip_comparison (45) | ✓ | 0.289 | 0.289 | +0.000 |
+| invert_enable (10) |  | 0.500 | 0.600 | +0.100 |
+| off_by_one_constant (100) |  | 0.940 | 0.950 | +0.010 |
+| remove_reset (30) |  | 0.833 | 0.833 | +0.000 |
+| swap_blocking_nonblocking (3) |  | 0.667 | 0.667 | +0.000 |
+| truncate_bit_width (100) |  | 0.890 | 0.890 | +0.000 |
+| wrong_fsm_next_state (17) | ✓ | 0.294 | 0.294 | +0.000 |
+
+---
+
+# Frontier Model Comparison
+
+## Claude Opus 4.8 
+
+- **pass@1 (micro):** 0.960 (357/372)
+- **pass@1 (macro):** 0.943
+
+| Operator | Base 7B | FT 7B 600 | Claude Opus 4.8 |
+|----------|---------|-----------|-----------------|
+| flip_comparison 🔒 | 0.388 | 0.312 | 0.938 |
+| invert_enable | 0.438 | 0.562 | 0.938 |
+| off_by_one_constant | 0.860 | 0.940 | 0.970 |
+| remove_reset | 0.585 | 0.805 | 1.000 |
+| swap_blocking_nonblocking | 0.222 | 0.889 | 0.889 |
+| truncate_bit_width | 0.610 | 0.890 | 0.980 |
+| wrong_fsm_next_state 🔒 | 0.462 | 0.231 | 0.885 |
+
+---
+
+# Qwen2.5-Coder-7B Results (pass@1)
 
 ## 7B Per-Operator Results
 
-| Operator | Base 7B | FT 7B (200 iters) | FT 7B (600 iters) | Δ vs base |
-|----------|---------|-------------------|-------------------|-----------|
-| flip_comparison (80) | 0.388 (31/80) | 0.075 (6/80) | 0.312 (25/80) | −0.076 |
-| invert_enable (16) | 0.438 (7/16) | 0.000 (0/16) | 0.562 (9/16) | +0.125 |
-| off_by_one_constant (100) | 0.860 (86/100) | 0.900 (90/100) | 0.940 (94/100) | +0.080 |
-| remove_reset (41) | 0.585 (24/41) | 0.902 (37/41) | 0.805 (33/41) | +0.220 |
-| swap_blocking_nonblocking (9) | 0.222 (2/9) | 0.222 (2/9) | 0.889 (8/9) | +0.667 |
-| truncate_bit_width (100) | 0.610 (61/100) | 0.860 (86/100) | 0.890 (89/100) | +0.280 |
-| wrong_fsm_next_state (26) | 0.462 (12/26) | 0.077 (2/26) | 0.231 (6/26) | −0.231 |
-
----
-
-# Qwen2.5-Coder-1.5B Results
-
-## 1.5B Overview
-
-| Metric | Base 1.5B | FT 1.5B | Δ |
-|--------|-----------|---------|---|
-| pass@1 (micro) | 0.065 (24/372) | 0.618 (230/372) | +0.554 |
-| pass@1 (macro-avg) | 0.048 | 0.605 | +0.557 |
-
-## 1.5B Failure Breakdown
-
-| Category | Base 1.5B | FT 1.5B |
-|----------|-----------|---------|
-| no_code | 1 (0.3%) | 0 (0.0%) |
-| compile_fail | 62 (16.7%) | 4 (1.1%) |
-| identical | 176 (47.3%) | 98 (26.3%) |
-| sim_fail | 109 (29.3%) | 40 (10.8%) |
-| pass | 24 (6.5%) | 230 (61.8%) |
-
-## 1.5B Per-Operator Results
-
 Holdout operators (not in training): **flip_comparison, wrong_fsm_next_state**
 
-| Operator | Train/Holdout | Base 1.5B | FT 1.5B | Δ |
-|----------|--------------|-----------|---------|---|
-| flip_comparison | 🔒 holdout | 0.013 (1/80) | 0.025 (2/80) | +0.013 |
-| invert_enable | train | 0.062 (1/16) | 0.875 (14/16) | +0.812 |
-| off_by_one_constant | train | 0.090 (9/100) | 0.850 (85/100) | +0.760 |
-| remove_reset | train | 0.073 (3/41) | 0.878 (36/41) | +0.805 |
-| swap_blocking_nonblocking | train | 0.000 (0/9) | 0.556 (5/9) | +0.556 |
-| truncate_bit_width | train | 0.100 (10/100) | 0.820 (82/100) | +0.720 |
-| wrong_fsm_next_state | 🔒 holdout | 0.000 (0/26) | 0.231 (6/26) | +0.231 |
+| Operator | Train/Holdout | Base 7B | FT 7B (200 iters) | FT 7B (600 iters) | Δ vs base |
+|----------|--------------|---------|-------------------|-------------------|-----------|
+| flip_comparison (80) | 🔒 holdout | 0.388 (31/80) | 0.075 (6/80) | 0.312 (25/80) | -0.075 |
+| invert_enable (16) | train | 0.438 (7/16) | 0.000 (0/16) | 0.562 (9/16) | +0.125 |
+| off_by_one_constant (100) | train | 0.860 (86/100) | 0.900 (90/100) | 0.940 (94/100) | +0.080 |
+| remove_reset (41) | train | 0.585 (24/41) | 0.902 (37/41) | 0.805 (33/41) | +0.220 |
+| swap_blocking_nonblocking (9) | train | 0.222 (2/9) | 0.222 (2/9) | 0.889 (8/9) | +0.667 |
+| truncate_bit_width (100) | train | 0.610 (61/100) | 0.860 (86/100) | 0.890 (89/100) | +0.280 |
+| wrong_fsm_next_state (26) | 🔒 holdout | 0.462 (12/26) | 0.077 (2/26) | 0.231 (6/26) | -0.231 |
 
-## 1.5B Training Configuration
-
-| Setting | Value |
-|---------|-------|
-| Model | mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit |
-| Fine-tune type | lora · 16 layers · rank 8 |
-| Optimizer | adam · lr 2.0e-05 |
-| Batch · iters | 4 · 600 |
-| Max seq length | 2,048 |
-| Mask prompt | Yes |
-| Train examples | 3,216 |
-| Valid examples | 169 |
-| Operator cap | 40% (downsampled off_by_one + truncate_bit_width) |
-
-## 1.5B Training Losses
-
-| | Loss |
-|--|------|
-| Final train loss | 0.0010 |
-| Final val loss | 0.0040 |
-| Initial train loss | 0.0310 (iter 10) |
-| Initial val loss | 0.0790 (iter 1) |
-
-Loss plot: `results/loss_1.5b.png`
-
-## 1.5B Notes
-
-- Base model run: `20261207T173504Z_mlx___mlx-community_Qwen2.5-Coder-1.5B-Instruct-4bit_1897e9.jsonl`
-- Fine-tuned run: `20261219T071613Z_mlx___mlx-community_Qwen2.5-Coder-1.5B-Instruct-4bit_fix_7c2b3f.jsonl`
-- Holdout operators were excluded from all training data to test generalization.
-- Training data: 3,385 total examples (after downsampling); 95/5 train/valid split.
