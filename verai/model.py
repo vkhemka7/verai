@@ -120,6 +120,9 @@ class ModelResult:
     truncated: bool
     latency_s: float
     error: Optional[str] = None
+    # Multi-turn conversation history (user/assistant turns only, no system)
+    conversation: Optional[list] = field(default=None, repr=False)
+    system_prompt: Optional[str] = field(default=None, repr=False)
 
 
 # ---------------------------------------------------------------------------
@@ -137,6 +140,15 @@ class Model:
         temperature: float = 0.0,
         mode: str = "fix",
     ) -> ModelResult:
+        raise NotImplementedError
+
+    def continue_conversation(
+        self,
+        prev: "ModelResult",
+        feedback_msg: str,
+        max_new_tokens: int = 1024,
+        temperature: float = 0.0,
+    ) -> "ModelResult":
         raise NotImplementedError
 
     @staticmethod
@@ -249,6 +261,10 @@ class MlxModel(Model):
 
         latency = time.monotonic() - t0
         code = extract_verilog(response)
+        conversation = [
+            {"role": "user", "content": user},
+            {"role": "assistant", "content": response},
+        ]
         return ModelResult(
             model_name=self.name,
             prompt_version=PROMPT_VERSION,
@@ -256,6 +272,75 @@ class MlxModel(Model):
             extracted_code=code,
             truncated=truncated,
             latency_s=latency,
+            conversation=conversation,
+            system_prompt=system,
+        )
+
+    def continue_conversation(
+        self,
+        prev: ModelResult,
+        feedback_msg: str,
+        max_new_tokens: int = 1024,
+        temperature: float = 0.0,
+    ) -> ModelResult:
+        from mlx_lm import generate
+
+        self._load()
+        messages = [{"role": "system", "content": prev.system_prompt}]
+        messages.extend(prev.conversation or [])
+        messages.append({"role": "user", "content": feedback_msg})
+
+        if hasattr(self._tokenizer, "apply_chat_template"):
+            prompt = self._tokenizer.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True
+            )
+        else:
+            hist = "\n\n".join(f"{m['role'].upper()}: {m['content']}" for m in messages[1:])
+            prompt = f"{messages[0]['content']}\n\n{hist}\n\nASSISTANT:"
+
+        token_ids = self._tokenizer.encode(prompt)
+        max_ctx = getattr(self._tokenizer, "model_max_length", None) or 32768
+        if max_ctx > 1_000_000:
+            max_ctx = 32768
+        truncated = len(token_ids) > max_ctx
+
+        t0 = time.monotonic()
+        try:
+            generate_kwargs: dict = {"max_tokens": max_new_tokens, "verbose": False}
+            if temperature > 0.0:
+                generate_kwargs["temperature"] = temperature
+            response = generate(
+                self._model, self._tokenizer, prompt=prompt, **generate_kwargs
+            )
+        except Exception as e:
+            new_conv = list(prev.conversation or []) + [{"role": "user", "content": feedback_msg}]
+            return ModelResult(
+                model_name=self.name,
+                prompt_version=PROMPT_VERSION,
+                raw_response="",
+                extracted_code=None,
+                truncated=truncated,
+                latency_s=time.monotonic() - t0,
+                error=str(e),
+                conversation=new_conv,
+                system_prompt=prev.system_prompt,
+            )
+
+        latency = time.monotonic() - t0
+        code = extract_verilog(response)
+        new_conv = list(prev.conversation or []) + [
+            {"role": "user", "content": feedback_msg},
+            {"role": "assistant", "content": response},
+        ]
+        return ModelResult(
+            model_name=self.name,
+            prompt_version=PROMPT_VERSION,
+            raw_response=response,
+            extracted_code=code,
+            truncated=truncated,
+            latency_s=latency,
+            conversation=new_conv,
+            system_prompt=prev.system_prompt,
         )
 
 
@@ -313,6 +398,10 @@ class AnthropicModel(Model):
 
         latency = time.monotonic() - t0
         code = extract_verilog(response)
+        conversation = [
+            {"role": "user", "content": user},
+            {"role": "assistant", "content": response},
+        ]
         return ModelResult(
             model_name=self.name,
             prompt_version=PROMPT_VERSION,
@@ -320,6 +409,65 @@ class AnthropicModel(Model):
             extracted_code=code,
             truncated=truncated,
             latency_s=latency,
+            conversation=conversation,
+            system_prompt=system,
+        )
+
+    def continue_conversation(
+        self,
+        prev: ModelResult,
+        feedback_msg: str,
+        max_new_tokens: int = 1024,
+        temperature: float = 0.0,
+    ) -> ModelResult:
+        try:
+            import anthropic
+        except ImportError:
+            raise RuntimeError("anthropic package not installed")
+
+        api_key = os.environ.get("ANTHROPIC_API_KEY")
+        if not api_key:
+            raise RuntimeError("ANTHROPIC_API_KEY env var not set")
+
+        client = anthropic.Anthropic(api_key=api_key)
+        messages = list(prev.conversation or []) + [{"role": "user", "content": feedback_msg}]
+
+        t0 = time.monotonic()
+        try:
+            msg = client.messages.create(
+                model=self.name,
+                max_tokens=max_new_tokens,
+                temperature=temperature,
+                system=prev.system_prompt or "",
+                messages=messages,
+            )
+            response = msg.content[0].text
+            truncated = msg.stop_reason == "max_tokens"
+        except Exception as e:
+            return ModelResult(
+                model_name=self.name,
+                prompt_version=PROMPT_VERSION,
+                raw_response="",
+                extracted_code=None,
+                truncated=False,
+                latency_s=time.monotonic() - t0,
+                error=str(e),
+                conversation=messages,
+                system_prompt=prev.system_prompt,
+            )
+
+        latency = time.monotonic() - t0
+        code = extract_verilog(response)
+        new_conv = messages + [{"role": "assistant", "content": response}]
+        return ModelResult(
+            model_name=self.name,
+            prompt_version=PROMPT_VERSION,
+            raw_response=response,
+            extracted_code=code,
+            truncated=truncated,
+            latency_s=latency,
+            conversation=new_conv,
+            system_prompt=prev.system_prompt,
         )
 
 

@@ -1,0 +1,112 @@
+warning: The `tool.uv.dev-dependencies` field (used in `pyproject.toml`) is deprecated and will be removed in a future release; use `dependency-groups.dev` instead
+Loading configuration file adapters/qwen7b-test/config.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2818.54it/s]
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-Coder-7B-Instruct-4bit[0m                                                      [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 8[0m                                                                         [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mdata[0m                                                                                              [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 2.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m4 · 20[0m                                                                                            [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m2,048[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.151% (11.534M/7615.617M)
+  [1miter   train_loss     tok/s     tokens[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3614 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4378 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3020 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4993 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3448 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2908 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3486 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3459 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3631 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2442 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3635 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4343 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2064 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4089 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2872 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3037 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3019 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3696 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4326 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3416 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4020 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3490 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2523 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2416 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3598 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3685 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3338 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3241 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4606 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4465 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4697 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3511 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3055 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3684 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4208 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3251 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2136 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 5352 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4019 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3077 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2200 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3119 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2209 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2082 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2407 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2978 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3559 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2399 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3356 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3205 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3685 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2981 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3540 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3486 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3585 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3486 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3889 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3707 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 7750 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2181 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2649 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2344 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3505 will be truncated to 2048. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3318 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.080[0m    [38;5;244m3452.62s[0m
+  [38;5;244m   1[0m    [1;32m0.042 ▼[0m    [1m   18[0m    [38;5;244m  1.6k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4244 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m   2[0m    [1;33m0.115 ▲[0m    [1m    8[0m    [38;5;244m  2.3k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3403 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m   3[0m    [1;32m0.046 ▼[0m    [1m   14[0m    [38;5;244m  3.5k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2907 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m   4[0m    [1;32m0.022 ▼[0m    [1m   15[0m    [38;5;244m  4.9k[0m
+  [38;5;244m   5[0m    [1;33m0.023 ▲[0m    [1m   19[0m    [38;5;244m  5.6k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4749 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m   6[0m    [1;32m0.011 ▼[0m    [1m   10[0m    [38;5;244m  6.5k[0m
+  [38;5;244m   7[0m    [1;32m0.008 ▼[0m    [1m   15[0m    [38;5;244m  7.8k[0m
+  [38;5;244m   8[0m    [1;33m0.011 ▲[0m    [1m   12[0m    [38;5;244m  8.9k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 2424 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m   9[0m    [1;32m0.007 ▼[0m    [1m   15[0m    [38;5;244m 10.2k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3630 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m  10[0m    [1;33m0.008 ▲[0m    [1m   11[0m    [38;5;244m 11.3k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 4134 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m  11[0m    [1;32m0.002 ▼[0m    [1m   16[0m    [38;5;244m 12.8k[0m
+  [38;5;244m  12[0m    [1;33m0.006 ▲[0m    [1m   19[0m    [38;5;244m 13.7k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3696 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m  13[0m    [1;32m0.006 ▼[0m    [1m    9[0m    [38;5;244m 14.5k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3325 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m  14[0m    [1;32m0.005 ▼[0m    [1m   17[0m    [38;5;244m 16.0k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3338 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m  15[0m    [1;32m0.003 ▼[0m    [1m   16[0m    [38;5;244m 17.5k[0m
+  [38;5;244m  16[0m    [1;33m0.008 ▲[0m    [1m   17[0m    [38;5;244m 18.5k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3865 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m  17[0m    [1;32m0.002 ▼[0m    [1m    9[0m    [38;5;244m 19.3k[0m
+  [38;5;244m  18[0m    [1;33m0.002 ▲[0m    [1m   16[0m    [38;5;244m 19.9k[0m
+[WARNING] Some sequences are longer than 2048 tokens. The longest sentence 3019 will be truncated to 2048. Consider pre-splitting your data to save memory.
+  [38;5;244m  19[0m    [1;33m0.006 ▲[0m    [1m   21[0m    [38;5;244m 21.8k[0m

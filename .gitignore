@@ -47,3 +47,4 @@ data/verilogeval/
 
 # Windows-path stray file
 D:\\*
+.env
