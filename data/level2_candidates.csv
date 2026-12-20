@@ -1,0 +1,60 @@
+repo,commit,date,message,files,n_files,lines_changed
+ibex,b7dbf47a631d,2026-12-11,[dv] Check that a data integrity error raises the internal NMI,dv/uvm/core_ibex/tb/core_ibex_tb_top.sv,1,12
+ibex,937e25edbe8c,2026-12-12,[rtl] Clear a split access's integrity error once it completes,rtl/ibex_load_store_unit.sv,1,4
+ibex,bc8f430a7a06,2026-09-24,[rtl] Fix misaligned fcov tracker on a PMP block,rtl/ibex_load_store_unit.sv,1,5
+ibex,75db7946856e,2026-11-02,[rtl] Fix multiple drivers of ICache alerts,rtl/ibex_top.sv,1,4
+ibex,0a31187e1bdf,2026-10-23,[rtl] Suppress a CLC rf wb on a first-word integrity error,rtl/ibex_load_store_unit.sv,1,14
+ibex,bb91e55d4101,2026-10-16,[dv] Keep X in the icache ECC error injection,dv/uvm/icache/dv/env/ibex_icache_ram_if.sv,1,4
+ibex,0f40baf882b7,2026-09-14,[rtl] Fix NoMemResponseWithoutPendingAccess assertion for CHERIoT,rtl/ibex_core.sv,1,23
+ibex,46d0c75d6823,2026-09-14,[dv] Fix cosim parameter passing,dv/uvm/core_ibex/tb/core_ibex_tb_top.sv,1,12
+ibex,641843340126,2026-06-05,[rtl] Fix incrementing `minstret` after setting it,rtl/ibex_id_stage.sv,1,10
+ibex,b7d62a2438cd,2026-06-05,[rtl] Fix speculative increment of `minstret`,rtl/ibex_wb_stage.sv,1,2
+ibex,b58952d7f72d,2026-06-08,[simple_system] Fix initial assignment of `clk_sys`,examples/simple_system/rtl/ibex_simple_system.sv,1,11
+ibex,19592a1fc7ba,2026-01-19,[dv] Fix `u_rst_shadow_cnt` behavior in testbench,dv/uvm/core_ibex/tb/core_ibex_tb_top.sv,1,7
+ibex,1380b75c8224,2026-02-02,[rtl] Scramble lint fix,rtl/ibex_top.sv,1,6
+ibex,aad1b84728f1,2025-10-09,[rtl] Fix handshake on compressed decoder,rtl/ibex_if_stage.sv,1,4
+ibex,246849ed1063,2025-12-18,[rtl] Fix linter warnings,rtl/ibex_ex_block.sv;rtl/ibex_multdiv_fast.sv,2,8
+ibex,e84ec0856bd5,2025-12-01,[dv] Fix the `riscv_dret_test`,dv/uvm/core_ibex/tests/core_ibex_test_lib.sv,1,12
+ibex,587e9fe47ddf,2025-08-15,Fix #2302,dv/uvm/core_ibex/common/ibex_mem_intf_agent/ibex_mem_intf_request_driver.sv,1,3
+ibex,26786548208a,2025-03-26,fix: Illegal instruction display message,rtl/ibex_controller.sv,1,2
+ibex,78739562ce7b,2025-01-23,[ibex_core] Fix assertion when SecureIbex is false,rtl/ibex_core.sv,1,14
+ibex,591c3812f951,2025-01-16,Fix typo in comment in ibex_id_stage.sv,rtl/ibex_id_stage.sv,1,2
+ibex,0945aa84c635,2024-12-02,"Revert ""[rtl] Fix counter reset value on FPGA""",rtl/ibex_counter.sv,1,21
+ibex,54985d21b055,2024-11-27,[rtl] Fix counter reset value on FPGA,rtl/ibex_counter.sv,1,21
+ibex,84232a5bfa8b,2024-11-18,[rtl] Fix zero value in FPGA RF,rtl/ibex_register_file_fpga.sv,1,8
+ibex,2617c43c0a20,2024-09-17,[rtl] Fix wrong address in latch RF,rtl/ibex_register_file_latch.sv,1,2
+ibex,53888bcdf4ca,2024-08-27,[rtl] fix a typo.,rtl/ibex_core.sv,1,2
+ibex,03ba2865706f,2024-08-13,Fix icache regression failure on VCS,dv/uvm/icache/dv/fcov/ibex_icache_fcov_if.sv,1,8
+ibex,9e4a950aa6aa,2024-07-15,[rtl] Fix logic for generating ECC related alerts,rtl/ibex_core.sv,1,4
+ibex,89f4d867191c,2024-06-26,[dv] Fix exception_stall_instr_cross illegal bins,dv/uvm/core_ibex/fcov/core_ibex_fcov_if.sv,1,7
+ibex,604ba343bb7f,2024-06-20,[dv] Fix race condition in ibex_mem_intf_agent,dv/uvm/core_ibex/common/ibex_mem_intf_agent/ibex_mem_intf_monitor.sv;dv/uvm/core_ibex/common/ibex_mem_intf_agent/ibex_mem_intf_response_driver.sv,2,14
+ibex,6bdbcfabf23f,2024-02-05,[dv] Fix use of plusargs,dv/uvm/core_ibex/riscv_dv_extension/ibex_directed_instr_lib.sv,1,6
+ibex,5db718c153cf,2024-02-05,[fcov] Fix illegal bins related to stall types,dv/uvm/core_ibex/fcov/core_ibex_fcov_if.sv,1,6
+ibex,55e2f40bb4ce,2024-01-31,[dv] Fix regression for non PMP configs,dv/uvm/core_ibex/riscv_dv_extension/ibex_asm_program_gen.sv,1,7
+ibex,5a8a1a99930a,2024-01-31,[tracer] Fix reporting of load/store data,rtl/ibex_tracer.sv,1,4
+ibex,ea1a208f8da1,2024-02-15,[bus] Return error if decode fails,shared/rtl/bus.sv,1,17
+ibex,ce552f2e2705,2023-05-22,Use correct width for 1-bit inputs in ibex_simple_system.sv,examples/simple_system/rtl/ibex_simple_system.sv,1,4
+ibex,97df7a5b10a1,2023-05-17,Use correct format string for $value$plusargs,dv/uvm/core_ibex/riscv_dv_extension/ibex_asm_program_gen.sv,1,2
+ibex,381fc845ba1e,2023-03-01,[rtl] Fix MISA X bit for balanced bitmanip config,rtl/ibex_cs_registers.sv,1,3
+picorv32,de92ce54e8a3,2023-08-20,Fix RV32E shifts,picorv32.v,1,3
+picorv32,fac01cee1c03,2020-03-30,- fix missing brackets,picorv32.v,1,2
+picorv32,258d63d4762a,2020-03-27,"- fix missed timer interrupts,   when another interrupt activates shortly before",picorv32.v,1,13
+picorv32,415382761c14,2019-10-29,Short modification in the error string,picosoc/icebreaker.v,1,2
+picorv32,3f9b5048bc26,2019-09-22,"Fix initialization of ""irq"" in verilog testbench",testbench.v;testbench_wb.v,2,4
+picorv32,d26e505251df,2018-05-11,Fix spiflash_tb,picosoc/spiflash_tb.v,1,12
+picorv32,7b6aa21f344c,2017-10-06,"Fix bug in picorv32_pcpi_div, Add RISCV_FORMAL_ALTOPS support",picorv32.v,1,25
+picorv32,dea9b88249f9,2017-09-20,Fix bug in PicoSoC spimemio,picosoc/spimemio.v,1,2
+picorv32,13f93b70009f,2017-09-13,"Revert ""Fix RISCV_FORMAL_BLACKBOX_REGS (broke liveness on branch ops)""",picorv32.v,1,20
+picorv32,624bc05f989e,2017-09-12,Fix RISCV_FORMAL_BLACKBOX_REGS (broke liveness on branch ops),picorv32.v,1,20
+picorv32,bb9ebeb9e37b,2017-05-18,"Fixed jalr, c_jalr, and c_jr insns (bug discovered by riscv-formal)",picorv32.v,1,4
+picorv32,436544ccab9d,2017-05-13,Fix decoding of C.ADDI instruction,picorv32.v,1,8
+picorv32,1fbe25c994ac,2017-03-15,testbench.v: fix whitespaces,testbench.v,1,4
+picorv32,0967a39c1dae,2017-03-15,testbench_wb.v: fix output stuff,testbench_wb.v,1,15
+picorv32,f33ddd3654fa,2017-02-27,Fix in rvfi_mem_ handling (when compressed isa is enabled),picorv32.v,1,25
+picorv32,c7cc32ed9564,2017-02-17,Fix verilog code for modelsim,picorv32.v;testbench.v,2,12
+picorv32,e4312b0fab05,2017-02-11,"Fix ""mem_xfer is used before its declaration"" warning",picorv32.v,1,3
+picorv32,f975ce1e4540,2017-01-15,Fix picorv32_axi STACKADDR default value,picorv32.v,1,2
+picorv32,4101cfe8105c,2016-09-16,Fixed the nontrivial compressed ISA bug found by tracecmp2,picorv32.v,1,18
+picorv32,197b6ffe2b65,2016-09-14,Just COMPRESSED_ISA is enough to trigger the bug,scripts/smtbmc/tracecmp2.v,1,4
+picorv32,702ce0eb7934,2016-09-13,tracecmp2 found a bug in this config,scripts/smtbmc/tracecmp2.v,1,10
+picorv32,38a760daf8e1,2016-09-07,Fix tabs,picorv32.v,1,4

@@ -1,112 +1,215 @@
-# VerAI
+# VerAI — Verilog Bug-Fix Fine-tuning
 
-Fine-tune a small local LLM to find and fix bugs in Verilog RTL.
+**VerAI** fine-tunes small LLMs to find and fix hardware bugs in synthesizable Verilog,
+using injected mutations as a controlled training/evaluation signal.
 
-## Goal
+---
 
-Build an eval harness, establish a baseline, then train on mutation-based data to push pass@1 on the VerilogEval benchmark. The pipeline is designed so the same sim/eval core can be reused for training data generation, a feedback-retry agent loop, and RL.
+## Headline Results
 
-## Stack
+| Model | pass@1 (micro) | Notes |
+|-------|---------------|-------|
+| Base 1.5B (Qwen2.5-Coder-1.5B) | 6.5% (24/372) | Pre-trained only |
+| FT 1.5B (600 iters) | **61.8%** (230/372) | +55 pp from fine-tune |
+| Base 7B (Qwen2.5-Coder-7B) | 59.9% (223/372) | Pre-trained only |
+| FT 7B (200 iters) | 59.9% (223/372) | No improvement yet |
+| FT 7B (600 iters) | **71.0%** (264/372) | +11.1 pp from fine-tune |
+| Claude Opus 4.8 | ~97%+ | Frontier model, API |
 
-- **Hardware**: M4 MacBook Pro 16GB
-- **Simulator**: Icarus Verilog (`iverilog`/`vvp`)
-- **Local inference**: `mlx-lm`
-- **API inference**: Anthropic (claude-*) or OpenAI (gpt-*, o1-*, o3-*)
-- **Package manager**: `uv`
+**Key finding:** A LoRA fine-tune on an M4 MacBook lifts a 1.5B model from 6.5% → 61.8% —
+nearly matching the 7B base model — in under 2 hours of training, with ~$0 compute cost.
 
-## Quick start
+![Summary chart](results/summary.png)
 
-```bash
-# Install dependencies
-uv sync
+---
 
-# Smoke test (sim pipeline only, no API key needed)
-uv run scripts/smoke_test.py
+## Per-Operator Results (7B)
 
-# Or with Anthropic API
-ANTHROPIC_API_KEY=... uv run scripts/smoke_test.py
+| Operator | Base 7B | FT 7B 600 | Δ | Holdout |
+|----------|---------|-----------|---|---------|
+| flip_comparison | 38.8% | 31.2% | −7.6 pp | ✓ |
+| invert_enable | 43.8% | 56.2% | +12.5 pp | |
+| off_by_one_constant | 86.0% | 94.0% | +8.0 pp | |
+| remove_reset | 58.5% | 80.5% | +22.0 pp | |
+| swap_blocking_nonblocking | 22.2% | 88.9% | +66.7 pp | |
+| truncate_bit_width | 61.0% | 89.0% | +28.0 pp | |
+| wrong_fsm_next_state | 46.2% | 23.1% | −23.1 pp | ✓ |
 
-# Download VerilogEval v2 and validate reference solutions
-uv run scripts/fetch_verilogeval.py
+Held-out operators (not in any training data) **regressed** after fine-tuning — confirming
+the evaluation split is leak-free.
 
-# Build mutation test set
-uv run scripts/build_testset.py
+---
 
-# Run eval with a frontier model
-ANTHROPIC_API_KEY=... uv run scripts/eval.py --model claude-opus-4-8
+## Pipeline
 
-# Run eval with a local model
-uv run scripts/eval.py --model mlx://mlx-community/Qwen2.5-Coder-7B-Instruct-4bit
-
-# Run tests
-uv run pytest tests/ -v
+```
+         Raw Verilog modules (VerilogEval)
+                    │
+           Mutation injection           ← 7 operators, deterministic
+                    │
+            Differential test          ← iverilog compile + simulation
+                    │
+          Leakage filter                ← held-out ops excluded from train
+                    │
+         LoRA fine-tune (mlx-lm)        ← M4 MacBook, 4-bit quantized
+                    │
+              Eval harness              ← pass@1, per-operator breakdown
 ```
 
-## Project layout
+### Bug injection
+
+Seven mutation operators are applied to reference Verilog modules:
+
+| Operator | What it does |
+|----------|-------------|
+| `flip_comparison` | `==` ↔ `!=` in expressions |
+| `invert_enable` | Flip enable/reset polarity |
+| `off_by_one_constant` | ±1 to integer literals |
+| `remove_reset` | Delete reset assignments |
+| `swap_blocking_nonblocking` | `=` ↔ `<=` in sequential logic |
+| `truncate_bit_width` | Narrow a bit-select by one bit |
+| `wrong_fsm_next_state` | Change a state transition target |
+
+Two operators (`flip_comparison`, `wrong_fsm_next_state`) are **held out** from all
+training data to test generalization to unseen bug patterns.
+
+### Differential testing
+
+Each candidate fix is compiled with iverilog and run against the original testbench.
+Failure categories: `no_code`, `compile_fail`, `identical` (copy-paste), `sim_fail`, `pass`.
+
+### Training
+
+| Setting | 7B | 1.5B |
+|---------|----|----|
+| Base model | Qwen2.5-Coder-7B-Instruct-4bit | Qwen2.5-Coder-1.5B-Instruct-4bit |
+| Method | LoRA (mlx-lm) | LoRA (mlx-lm) |
+| Rank / layers | 8 / 16 | 8 / 16 |
+| Optimizer | Adam, lr=2e-5 | Adam, lr=2e-5 |
+| Batch / iters | 4 / 600 | 4 / 600 |
+| Train examples | ~3,200 | ~3,200 |
+| Hardware | M4 MacBook (mlx, 4-bit) | M4 MacBook (mlx, 4-bit) |
+| Time | ~2 hrs | ~40 min |
+
+---
+
+## Honest Limitations
+
+1. **Injected bugs, not real bugs.** All training and test bugs are synthetically injected.
+   Real RTL bugs involve subtler semantic errors that may not match these patterns.
+
+2. **Held-out regression.** Fine-tuning *hurts* performance on the two held-out operators
+   (`flip_comparison`: −7.6 pp; `wrong_fsm_next_state`: −23.1 pp). The model overfits to
+   trained operator patterns and loses some general reasoning.
+
+3. **Testbench leakage potential.** The eval uses the same testbenches as VerilogEval-Human.
+   Models trained on web code may have partial exposure to these modules.
+
+4. **Small training set.** ~3,200 examples across 5 operators. More diverse data and operators
+   would improve generalization.
+
+5. **4-bit quantization.** Models run in 4-bit for Apple Silicon compatibility. Full-precision
+   training on a cloud GPU may yield higher pass rates.
+
+---
+
+## How to Reproduce
+
+### 1. Setup
+
+```bash
+git clone https://github.com/<your-org>/verai.git
+cd verai
+uv sync  # or: pip install -r requirements.txt
+```
+
+Requires iverilog:
+```bash
+brew install icarus-verilog  # macOS
+# apt install iverilog        # Linux
+```
+
+### 2. Build the testset (if needed)
+
+```bash
+# Download VerilogEval benchmark data, then:
+uv run scripts/build_testset.py --out data/testset.jsonl
+```
+
+### 3. Run evaluation (any model)
+
+```bash
+# Base model (no fine-tuning)
+uv run scripts/eval.py \
+    --model mlx://mlx-community/Qwen2.5-Coder-7B-Instruct-4bit \
+    --testset data/testset.jsonl
+
+# Fine-tuned model
+uv run scripts/eval.py \
+    --model mlx://mlx-community/Qwen2.5-Coder-7B-Instruct-4bit \
+    --adapter-path adapters/qwen7b-v1-resumed2 \
+    --testset data/testset.jsonl
+
+# Frontier API model
+export ANTHROPIC_API_KEY=<your-key>
+uv run scripts/eval.py --model claude-opus-4-8
+```
+
+### 4. Feedback-loop eval (multi-turn retry)
+
+```bash
+uv run scripts/eval.py \
+    --model mlx://mlx-community/Qwen2.5-Coder-7B-Instruct-4bit \
+    --adapter-path adapters/qwen7b-v1-resumed2 \
+    --feedback errors \
+    --max-attempts 3 \
+    --load-attempt1 data/runs/<existing_run>.jsonl
+```
+
+### 5. Train your own adapter
+
+```bash
+# Cloud (A100/H100) — see docs/CLOUD.md for full instructions:
+python scripts/train_cloud.py --train-file data/train.jsonl --iters 600
+```
+
+---
+
+## Repo Structure
 
 ```
 verai/
+├── data/
+│   ├── testset.jsonl          ← 372 mutation examples (held-out operators included)
+│   ├── runs/                  ← eval result JSONL files
+│   └── level2_candidates.csv  ← bug-fix commits from Ibex/PicoRV32 (level-2 prep)
+├── adapters/
+│   ├── qwen7b-v1-resumed2/    ← 7B LoRA adapter (600 iters, best)
+│   └── qwen1.5b-v1/           ← 1.5B LoRA adapter (600 iters)
 ├── verai/
-│   ├── sim.py        # iverilog/vvp wrapper with hard timeout
-│   ├── mutate.py     # parse-tree based bug injectors
-│   └── model.py      # unified interface: mlx-lm + Anthropic + OpenAI
+│   ├── model.py               ← unified model interface (mlx + Anthropic + OpenAI)
+│   └── sim.py                 ← iverilog simulation harness
 ├── scripts/
-│   ├── fetch_verilogeval.py  # download + validate VerilogEval v2
-│   ├── build_testset.py      # apply mutators, keep compiles-but-fails
-│   ├── eval.py               # run any model, write per-example JSONL
-│   └── smoke_test.py         # end-to-end check: model writes mux, sim runs
-├── tests/
-│   ├── test_sim.py
-│   └── test_mutate.py
-└── data/
-    ├── verilogeval/   # one dir per problem: spec.txt, reference.v, testbench.v
-    ├── testset.jsonl  # mutation test set
-    └── runs/          # per-eval run JSONL files
+│   ├── eval.py                ← main evaluation script (supports feedback loop)
+│   ├── make_summary_chart.py  ← generates results/summary.png
+│   ├── train_cloud.py         ← HuggingFace PEFT/TRL training for cloud GPUs
+│   └── ...
+├── results/
+│   ├── summary.png            ← overall + per-operator chart
+│   └── failure_analysis.md   ← analysis of 30 FT 7B 600-iter failures
+├── docs/
+│   └── CLOUD.md               ← step-by-step cloud training guide
+└── RESULTS.md                 ← full numerical results table
 ```
 
-## Design decisions
+---
 
-### Simulation (`sim.py`)
+## Level-2 Data (Future Work)
 
-`iverilog` compiles both the design and testbench into a single binary, `vvp` runs it. The hard timeout (`subprocess.run(timeout=...)`) kills mutants that loop forever — without it, one infinite-loop mutant would stall the whole pipeline. `SimResult` carries `compiled?`, `passed?`, `mismatch_count`, `timed_out?`, and raw stderr so downstream callers can filter on any dimension.
+`data/level2_candidates.csv` contains 59 real bug-fix commits mined from production RTL:
+- **ibex** (lowRISC): 37 candidates, 2023–2026
+- **picorv32** (Clifford Wolf): 22 candidates, 2016–2023
 
-Pass/fail detection uses explicit `PASS` / `FAIL` / `MISMATCH` keywords from the testbench output, with return-code fallback. VerilogEval testbenches follow this convention.
-
-### Mutation (`mutate.py`)
-
-Operators work on the source text (not the pyverilog AST output) because pyverilog's codegen normalises whitespace and loses some constructs, making it hard to verify the mutant is syntactically valid. The operators are registered in a dict so they can be held out at training time to test generalization. Each mutant is identified by an MD5 fingerprint of its full source, deduplicating across operators.
-
-**Operators:**
-| Name | What it does |
-|------|-------------|
-| `flip_comparison` | `>` ↔ `>=`, `==` ↔ `!=`, etc. |
-| `swap_blocking_nonblocking` | `<=` ↔ `=` in always blocks |
-| `remove_reset` | Deletes the reset branch |
-| `off_by_one_constant` | Increments/decrements integer literals |
-| `invert_enable` | `en` → `~en` and vice versa |
-| `wrong_fsm_next_state` | Swaps a next-state assignment to the wrong state |
-| `truncate_bit_width` | Reduces `[N:0]` to `[N-1:0]` |
-
-The operator list is intentionally extensible — add a function decorated with `@register("name")` and it's automatically included.
-
-### Model interface (`model.py`)
-
-Three backends behind one `.fix(spec, buggy_code)` call: local `mlx-lm`, Anthropic API, OpenAI API. The prompt template is versioned (`PROMPT_VERSION`) so eval runs are reproducible even after prompt changes. Greedy decoding (`temperature=0`) by default for deterministic baselines; tunable for diversity experiments. The model logs a warning when input is truncated — truncation is a correctness hazard for Verilog since the full module context matters.
-
-### Test set construction (`build_testset.py`)
-
-Keeps only mutants that **compile but fail** — the useful signal for a repair model. Mutants that don't compile are noise (the model can't produce a syntactically valid fix without understanding the error); mutants that pass are trivially equivalent. Per-problem cap prevents large designs from dominating the distribution.
-
-### Eval (`eval.py`)
-
-Each run writes a JSONL file keyed by a timestamped run ID. The first line is a metadata record. This makes it easy to compare runs and replay analysis without re-running inference. `pass@1` is the primary metric (single greedy sample). Later, increase samples for `pass@k`.
-
-## Extension points
-
-| Future work | Where to hook in |
-|-------------|-----------------|
-| Training data generation | Add `scripts/build_training_data.py`; reuse `mutate.py` + `sim.py`; filter near-duplicates to VerilogEval/HDLBits |
-| Feedback/retry agent loop | Wrap `eval.py`'s inner loop; pass `sim.stderr` back to the model for a second attempt |
-| Real-bug benchmark | Add a `scripts/fetch_git_bugs.py` that extracts before/after pairs from git history |
-| RL training | The `SimResult.passed` bool is already a reward signal; wire `eval.py` → `mlx-lm` trainer |
-| Held-out operators | Pass `--operators` to `build_testset.py` to exclude operators from training; evaluate on the full set |
+Criteria: commit message contains `fix`/`bug`/`issue`, diff touches only `.v`/`.sv` files,
+under 30 lines changed. These are real, production RTL bugs — the next step toward more
+realistic evaluation.

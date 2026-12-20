@@ -372,15 +372,20 @@ class AnthropicModel(Model):
         client = anthropic.Anthropic(api_key=api_key)
         system, user = build_prompt(spec, buggy_code, mode)
 
+        # Opus 4.7+ removed temperature/top_p/top_k parameters
+        _no_temp = any(self.name.startswith(p) for p in ("claude-opus-4-7", "claude-opus-4-8"))
+        create_kwargs: dict = {
+            "model": self.name,
+            "max_tokens": max_new_tokens,
+            "system": system,
+            "messages": [{"role": "user", "content": user}],
+        }
+        if not _no_temp:
+            create_kwargs["temperature"] = temperature
+
         t0 = time.monotonic()
         try:
-            msg = client.messages.create(
-                model=self.name,
-                max_tokens=max_new_tokens,
-                temperature=temperature,
-                system=system,
-                messages=[{"role": "user", "content": user}],
-            )
+            msg = client.messages.create(**create_kwargs)
             response = msg.content[0].text
             truncated = msg.stop_reason == "max_tokens"
             if truncated:
@@ -432,15 +437,19 @@ class AnthropicModel(Model):
         client = anthropic.Anthropic(api_key=api_key)
         messages = list(prev.conversation or []) + [{"role": "user", "content": feedback_msg}]
 
+        _no_temp = any(self.name.startswith(p) for p in ("claude-opus-4-7", "claude-opus-4-8"))
+        create_kwargs: dict = {
+            "model": self.name,
+            "max_tokens": max_new_tokens,
+            "system": prev.system_prompt or "",
+            "messages": messages,
+        }
+        if not _no_temp:
+            create_kwargs["temperature"] = temperature
+
         t0 = time.monotonic()
         try:
-            msg = client.messages.create(
-                model=self.name,
-                max_tokens=max_new_tokens,
-                temperature=temperature,
-                system=prev.system_prompt or "",
-                messages=messages,
-            )
+            msg = client.messages.create(**create_kwargs)
             response = msg.content[0].text
             truncated = msg.stop_reason == "max_tokens"
         except Exception as e:

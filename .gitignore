@@ -45,6 +45,9 @@ data/build_log.txt
 # VerilogEval benchmark data (large, downloaded)
 data/verilogeval/
 
+# External repos cloned for level-2 data mining (tracked by data/level2_candidates.csv)
+external/
+
 # Windows-path stray file
 D:\\*
 .env
