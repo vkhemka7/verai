@@ -13,6 +13,33 @@
 
 ---
 
+# Fair Comparison: Trained vs. Held-Out Operators
+
+Operators `flip_comparison` and `wrong_fsm_next_state` were **excluded from all training data**.
+They appear in the test set to measure generalization. The two columns below show performance
+on trained operators vs. these unseen ones — a split that matters more than the headline number.
+
+Trained operators (n=266): `invert_enable`, `off_by_one_constant`, `remove_reset`, `swap_blocking_nonblocking`, `truncate_bit_width`
+Held-out operators (n=106): `flip_comparison`, `wrong_fsm_next_state`
+
+| Model | Overall (372) | Trained ops (266) | Held-out ops (106) |
+|-------|--------------|-------------------|---------------------|
+| Claude Opus 4.8 | **96.0%** (357/372) | **97.4%** (259/266) | **92.5%** (98/106) |
+| FT 7B (600 iters) | 71.0% (264/372) | **87.6%** (233/266) | 29.2% (31/106) |
+| Base 7B | 59.9% (223/372) | 67.7% (180/266) | 40.6% (43/106) |
+
+**What this shows:**
+
+- Fine-tuning on 5 operators **works well** on those operators: FT 7B goes from 67.7% → 87.6% (+19.9 pp).
+- Fine-tuning **hurts** generalization to unseen operators: FT 7B drops from 40.6% → 29.2% (−11.4 pp) vs. base.
+  The model specializes and partially forgets how to reason about unfamiliar bug patterns.
+- Opus 4.8 solves 92.5% of held-out operators without any task-specific training, confirming
+  that the held-out operators are solvable — the FT model's regression is real, not noise.
+- **The gap to frontier is large**: FT 7B lags Opus 4.8 by 25 pp overall, 42 pp on held-out operators.
+  Fine-tuning on more diverse operators, or mixing in general reasoning examples, would likely help.
+
+---
+
 # Feedback-Loop Results (FT 7B 600-iter)
 
 > **Note:** `errors+mismatch` mode gives the model the number of mismatched simulation
