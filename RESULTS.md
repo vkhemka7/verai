@@ -23,24 +23,36 @@
 | FT 7B (600 iters) | none (baseline) | 0.710 (264/372) | — | — |
 | Base 7B | none (baseline) | 0.599 (223/372) | — | — |
 | FT 1.5B (600 iters) | none (baseline) | 0.618 (230/372) | — | — |
-| FT 7B 600 (partial 305/372) | errors | 0.764 | 0.770 | +0.007 |
-| FT 7B 600 | errors+mismatch ⚠️ | (pending) | (pending) | — |
-| Base 7B | errors | (pending) | (pending) | — |
-| FT 1.5B | errors | (pending) | (pending) | — |
+| FT 7B 600  | errors | 0.710 | 0.723 | +0.013 |
+| FT 7B 600  | errors+mismatch ⚠️ | 0.710 | 0.726 | +0.016 |
+| Base 7B  | errors | 0.599 | 0.605 | +0.005 |
+| FT 1.5B  | errors | 0.618 | 0.621 | +0.003 |
 
 ## Per-Operator Feedback Results
 
-### FT 7B 600-iter + feedback=errors (305/372 examples)
+### FT 7B 600-iter + feedback=errors (372/372 examples)
 
 | Operator | Holdout | pass@1 | pass@3 | Δ |
 |----------|---------|--------|--------|---|
-| flip_comparison (45) | ✓ | 0.289 | 0.289 | +0.000 |
-| invert_enable (10) |  | 0.500 | 0.600 | +0.100 |
+| flip_comparison (80) | ✓ | 0.312 | 0.312 | +0.000 |
+| invert_enable (16) |  | 0.562 | 0.625 | +0.062 |
 | off_by_one_constant (100) |  | 0.940 | 0.950 | +0.010 |
-| remove_reset (30) |  | 0.833 | 0.833 | +0.000 |
-| swap_blocking_nonblocking (3) |  | 0.667 | 0.667 | +0.000 |
+| remove_reset (41) |  | 0.805 | 0.829 | +0.024 |
+| swap_blocking_nonblocking (9) |  | 0.889 | 0.889 | +0.000 |
 | truncate_bit_width (100) |  | 0.890 | 0.890 | +0.000 |
-| wrong_fsm_next_state (17) | ✓ | 0.294 | 0.294 | +0.000 |
+| wrong_fsm_next_state (26) | ✓ | 0.231 | 0.308 | +0.077 |
+
+### FT 7B 600-iter + feedback=errors+mismatch (372/372 examples)
+
+| Operator | Holdout | pass@1 | pass@3 | Δ |
+|----------|---------|--------|--------|---|
+| flip_comparison (80) | ✓ | 0.312 | 0.325 | +0.013 |
+| invert_enable (16) |  | 0.562 | 0.625 | +0.062 |
+| off_by_one_constant (100) |  | 0.940 | 0.950 | +0.010 |
+| remove_reset (41) |  | 0.805 | 0.829 | +0.024 |
+| swap_blocking_nonblocking (9) |  | 0.889 | 0.889 | +0.000 |
+| truncate_bit_width (100) |  | 0.890 | 0.890 | +0.000 |
+| wrong_fsm_next_state (26) | ✓ | 0.231 | 0.308 | +0.077 |
 
 ---
 

@@ -14,7 +14,7 @@ using injected mutations as a controlled training/evaluation signal.
 | Base 7B (Qwen2.5-Coder-7B) | 59.9% (223/372) | Pre-trained only |
 | FT 7B (200 iters) | 59.9% (223/372) | No improvement yet |
 | FT 7B (600 iters) | **71.0%** (264/372) | +11.1 pp from fine-tune |
-| Claude Opus 4.8 | ~97%+ | Frontier model, API |
+| Claude Opus 4.8 | **96.0%** (357/372) | Frontier model, API |
 
 **Key finding:** A LoRA fine-tune on an M4 MacBook lifts a 1.5B model from 6.5% → 61.8% —
 nearly matching the 7B base model — in under 2 hours of training, with ~$0 compute cost.
