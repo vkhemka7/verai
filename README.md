@@ -40,6 +40,29 @@ the evaluation split is leak-free.
 
 ---
 
+## CVDP Benchmark (Out-of-Distribution Validation)
+
+To test whether VerAI fine-tuning generalizes beyond injected bugs, all models were evaluated on
+[NVIDIA CVDP](https://huggingface.co/datasets/nvidia/cvdp-benchmark-dataset) — 35 cid016
+debugging problems with multi-bug, human-written production RTL and native cocotb testbenches.
+
+| Model | CVDP pass@1 | VerAI pass@1 |
+|-------|-------------|--------------|
+| FT 1.5B (600 iters) | 0/35 (0.0%) | 230/372 (61.8%) |
+| FT 7B 600 (600 iters) | 1/35 (2.9%) | 264/372 (71.0%) |
+| Base 7B | 2/35 (5.7%) | 223/372 (59.9%) |
+| **Claude Opus 4.8** | **23/35 (65.7%)** | 357/372 (96.0%) |
+
+**Key finding:** Fine-tuning on VerAI's injected bugs does not help on real, human-written RTL bugs.
+The 1-problem difference between FT 7B (1/35) and base 7B (2/35) is noise — both score near-zero
+and within the ±2.9 pp granularity of this 35-problem sample. CVDP problems involve multiple
+interacting bugs in production modules (AXI buses, Montgomery multipliers, image pipelines);
+VerAI fine-tuning specializes the model toward simple mutation patterns that don't appear here.
+
+See [`results/cvdp_results.md`](results/cvdp_results.md) for per-problem breakdown and fairness analysis.
+
+---
+
 ## Pipeline
 
 ```
@@ -96,7 +119,8 @@ Failure categories: `no_code`, `compile_fail`, `identical` (copy-paste), `sim_fa
 ## Honest Limitations
 
 1. **Injected bugs, not real bugs.** All training and test bugs are synthetically injected.
-   Real RTL bugs involve subtler semantic errors that may not match these patterns.
+   The CVDP benchmark confirms this matters: fine-tuned models score near-zero on human-written
+   bugs despite strong numbers on injected ones (see CVDP section above).
 
 2. **Held-out regression.** Fine-tuning *hurts* performance on the two held-out operators
    (`flip_comparison`: −7.6 pp; `wrong_fsm_next_state`: −23.1 pp). The model overfits to
@@ -166,7 +190,19 @@ uv run scripts/eval.py \
     --load-attempt1 data/runs/<existing_run>.jsonl
 ```
 
-### 5. Train your own adapter
+### 5. CVDP benchmark eval
+
+```bash
+# Requires cocotb + Icarus Verilog: uv pip install cocotb cocotb-tools && brew install icarus-verilog
+uv run scripts/cvdp_eval.py --mode eval \
+    --model mlx://mlx-community/Qwen2.5-Coder-7B-Instruct-4bit \
+    --adapter-path adapters/qwen7b-v1-resumed2
+
+# Opus 4.8 (set ANTHROPIC_API_KEY in ~/verai/.env)
+uv run scripts/cvdp_eval.py --mode eval --model claude-opus-4-8
+```
+
+### 6. Train your own adapter
 
 ```bash
 # Cloud (A100/H100) — see docs/CLOUD.md for full instructions:
@@ -181,7 +217,8 @@ python scripts/train_cloud.py --train-file data/train.jsonl --iters 600
 verai/
 ├── data/
 │   ├── testset.jsonl          ← 372 mutation examples (held-out operators included)
-│   ├── runs/                  ← eval result JSONL files
+│   ├── runs/                  ← VerAI eval result JSONL files
+│   ├── cvdp_runs/             ← CVDP eval result JSON files
 │   └── level2_candidates.csv  ← bug-fix commits from Ibex/PicoRV32 (level-2 prep)
 ├── adapters/
 │   ├── qwen7b-v1-resumed2/    ← 7B LoRA adapter (600 iters, best)
@@ -196,7 +233,8 @@ verai/
 │   └── ...
 ├── results/
 │   ├── summary.png            ← overall + per-operator chart
-│   └── failure_analysis.md   ← analysis of 30 FT 7B 600-iter failures
+│   ├── failure_analysis.md   ← analysis of 30 FT 7B 600-iter failures
+│   └── cvdp_results.md       ← CVDP benchmark results + fairness analysis
 ├── docs/
 │   └── CLOUD.md               ← step-by-step cloud training guide
 └── RESULTS.md                 ← full numerical results table
