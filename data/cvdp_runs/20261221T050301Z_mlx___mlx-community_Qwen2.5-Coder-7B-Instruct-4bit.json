@@ -1,0 +1,317 @@
+[
+  {
+    "id": "cvdp_copilot_32_bit_Brent_Kung_PP_adder_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 1144.1502678394318,
+    "test_time": 0.495405912399292,
+    "response_snippet": "```systemverilog\n// File: rtl/brent_kung_adder.sv\nmodule brent_kung_adder(\n    input  logic [31:0] a,\n    input  logic [31:0] b,\n    input  logic carry_in,\n    output logic [31:0] sum,\n    output logic carry_out\n);\n    logic [31:0] P1, G1;\n    logic [32:1] C;\n    logic [15:0] G2, P2;\n    logic [7:0]",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_32_bit_Brent_Kung_5rur8zh_/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_32_bit_Brent_Kung_5rur8zh_/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_64b66b_encoder_0005",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 258.65151381492615,
+    "test_time": 0.4349193572998047,
+    "response_snippet": "```systemverilog\n// File: rtl/encoder_64b66b.sv\nmodule encoder_64b66b (\n    input  logic         clk_in,              // Clock signal\n    input  logic         rst_in,              // Asynchronous reset (active high)\n    input  logic [63:0]  encoder_data_in,     // 64-bit data input\n    input  logic ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_64b66b_encoder_00_vy6i4f9m/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_64b66b_encoder_00_vy6i4f9m/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_Carry_Lookahead_Adder_0005",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 99.57318496704102,
+    "test_time": 0.38651299476623535,
+    "response_snippet": "```systemverilog\n// File: rtl/pipelined_adder_32bit.sv\nmodule pipelined_adder_32bit (\n    input clk,       // Synchronous to posedge of clk \n    input reset,     // Synchronous active high reset\n    input [31:0] A,  // 32 bit operand for addition  \n    input [31:0] B,  // 32 bit operand for addition",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_Carry_Lookahead_A_czmmglzx/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_Carry_Lookahead_A_czmmglzx/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_String_to_ASCII_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 191.88678884506226,
+    "test_time": 2.2190420627593994,
+    "response_snippet": "```systemverilog\n// File: rtl/String_to_ASCII_Converter.sv\nmodule String_to_ASCII_Converter (\n    input wire clk,                       // Clock signal\n    input wire reset,                     // Reset signal\n    input wire start,                     // Start conversion\n    input wire [7:0] char_in",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_String_to_ASCII_0_mqe2arb1/src\nplugins: anyio-4.16.0\ncollecting ... collected 10 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_String_to_ASCII_0_mqe2arb1/src/test_runne"
+  },
+  {
+    "id": "cvdp_copilot_apb_dsp_op_0002",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 622.1026031970978,
+    "test_time": 0.48722100257873535,
+    "response_snippet": "```systemverilog\n// File: rtl/apb_dsp_op.sv\n// APB DSP Operation Module\nmodule apb_dsp_op #(\n    parameter ADDR_WIDTH = 'd8,\n    parameter DATA_WIDTH = 'd32\n) (\n    input  logic                  clk_dsp,    // Faster clock to DSP operation\n    input  logic                  en_clk_dsp, // Enable DSP ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_apb_dsp_op_0002_rb3k4i9v/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_apb_dsp_op_0002_rb3k4i9v/src/test_runner.py::"
+  },
+  {
+    "id": "cvdp_copilot_arithmetic_progression_generator_0015",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 352.18247294425964,
+    "test_time": 0.9398860931396484,
+    "response_snippet": "```systemverilog\n// File: rtl/arithmetic_progression_generator.sv\nmodule arithmetic_progression_generator #(\n    parameter DATA_WIDTH = 16,  // Width of the input data\n    parameter SEQUENCE_LENGTH = 10 // Number of terms in the progression\n)(\n    clk,\n    resetn,\n    enable,\n    start_val,\n    step",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_arithmetic_progre_ogssex2n/src\nplugins: anyio-4.16.0\ncollecting ... collected 5 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_arithmetic_progre_ogssex2n/src/test_runner"
+  },
+  {
+    "id": "cvdp_copilot_axi_alu_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 888.5119621753693,
+    "test_time": 0.6176111698150635,
+    "response_snippet": "```systemverilog\n// File: rtl/axi_alu.sv\nmodule axi_alu (\n    input  wire        axi_clk_in,\n    input  wire        fast_clk_in,\n    input  wire        reset_in,\n    \n    // AXI Interface\n    input  wire        axi_awvalid_i,\n    input  wire        axi_wvalid_i,\n    input  wire        axi_bready_i,\n",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_axi_alu_0001_1k012w64/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_axi_alu_0001_1k012w64/src/test_runner.py::test_r"
+  },
+  {
+    "id": "cvdp_copilot_cache_lru_0022",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 18.369248867034912,
+    "test_time": 0.34853696823120117,
+    "response_snippet": "```systemverilog\n// File: rtl/fifo_policy.sv\nmodule fifo_policy #(\n    parameter NWAYS = 4,\n    parameter NINDEXES = 32\n)(\n    input clock,\n    input reset,\n    input [$clog2(NINDEXES)-1:0] index,\n    input [$clog2(NWAYS)-1:0] way_select,\n    input access,\n    input hit,\n    output [$clog2(NWAYS)-1:",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_cache_lru_0022_xs4la2yj/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_cache_lru_0022_xs4la2yj/src/test_runner.py::te"
+  },
+  {
+    "id": "cvdp_copilot_caesar_cipher_0024",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 36.572360038757324,
+    "test_time": 0.45300817489624023,
+    "response_snippet": "```systemverilog\n// File: rtl/caesar_cipher.sv\nmodule caesar_cipher #(\n    parameter PHRASE_WIDTH = 32,  // e.g., enough for 4 chars (4\u00d78=32)\n    parameter PHRASE_LEN   = PHRASE_WIDTH / 8\n)(\n    input  wire [PHRASE_WIDTH-1:0]       input_phrase,\n    input  wire [(PHRASE_LEN * 5) - 1:0] key_phrase,\n ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_caesar_cipher_002_r3s4yln6/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_caesar_cipher_002_r3s4yln6/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_cdc_pulse_synchronizer_0004",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 27.55799698829651,
+    "test_time": 0.6950440406799316,
+    "response_snippet": "```systemverilog\n// File: rtl/cdc_pulse_synchronizer.sv\nmodule cdc_pulse_synchronizer (\n    input  logic src_clock,   // Source Clock Domain\n    input  logic des_clock,   // Destination Clock Domain\n    input  logic rst_in,      // Reset\n    input  logic src_pulse,   // Source Pulse\n    output logic",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_cdc_pulse_synchro_o9ckpud3/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_cdc_pulse_synchro_o9ckpud3/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_coffee_machine_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 127.72470307350159,
+    "test_time": 3.0248210430145264,
+    "response_snippet": "```systemverilog\n// File: rtl/coffee_machine.sv\nmodule coffee_machine #(\n    parameter NBW_DLY    = 'd5,\n    parameter NBW_BEANS  = 'd2,\n    parameter NS_BEANS   = 'd4,\n    parameter NS_OP      = 'd3, // Fixed\n    parameter NS_SENSOR  = 'd4  // Fixed\n) (\n    input  logic                 clk,\n    inp",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_coffee_machine_00_j17i76l3/src\nplugins: anyio-4.16.0\ncollecting ... collected 16 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_coffee_machine_00_j17i76l3/src/test_runne"
+  },
+  {
+    "id": "cvdp_copilot_data_serializer_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 69.24996566772461,
+    "test_time": 1.201089859008789,
+    "response_snippet": "```systemverilog\n// File: rtl/data_serializer.sv\nmodule data_serializer #(\n  parameter DATA_W   = 8,\n  parameter BIT_ORDER= 0,\n  parameter PARITY   = 0\n)(\n  input                  clk,\n  input                  reset,\n  // Parallel data interface\n  input                  p_valid_i,\n  input  [DATA_W-1",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_data_serializer_0_tudfui2q/src\nplugins: anyio-4.16.0\ncollecting ... collected 6 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_data_serializer_0_tudfui2q/src/test_runner"
+  },
+  {
+    "id": "cvdp_copilot_filo_0033",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 27.013910055160522,
+    "test_time": 1.0140862464904785,
+    "response_snippet": "```systemverilog\n// File: rtl/FILO_RTL.sv\nmodule FILO_RTL #(\n    parameter DATA_WIDTH = 8,  // Width of the data entries\n    parameter FILO_DEPTH = 16  // Depth of the FILO buffer\n) (\n    input  wire                  clk,       // Clock signal\n    input  wire                  reset,     // Asynchron",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_filo_0033_3e_dqter/src\nplugins: anyio-4.16.0\ncollecting ... collected 5 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_filo_0033_3e_dqter/src/test_runner.py::test_runner"
+  },
+  {
+    "id": "cvdp_copilot_fsm_seq_detector_0023",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 44.39029288291931,
+    "test_time": 0.43537187576293945,
+    "response_snippet": "```systemverilog\n// File: rtl/fsm_seq_detector.sv\nmodule fsm_seq_detector\n(\n    input  bit     clk_in,       // Free Running Clock\n    input  logic   rst_in,       // Active HIGH reset\n    input  logic   seq_in,       // Continuous 1-bit Sequence Input\n    output logic   seq_detected  // '0': Not De",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_fsm_seq_detector__muy5twhb/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_fsm_seq_detector__muy5twhb/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_galois_encryption_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 153.12579107284546,
+    "test_time": 0.3647611141204834,
+    "response_snippet": "```systemverilog\n// File: rtl/galois_encryption.sv\n/*\nGalois field (2^8) matrix-based encryption/decryption system using AES's polynomial to perform galois field operations\n*/\n\nmodule galois_encryption #(\n    parameter NBW_DATA = 'd128,\n    parameter NBW_KEY  = 'd32\n) (\n    input  logic             ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_galois_encryption_v4haoscc/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_galois_encryption_v4haoscc/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_generic_nbit_counter_0036",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 31.622348070144653,
+    "test_time": 0.376924991607666,
+    "response_snippet": "```systemverilog\n// File: rtl/generic_counter.sv\nmodule generic_counter #(parameter N = 8) (\n    input logic clk_in,          // Clock input\n    input logic rst_in,          // Active HIGH Reset input\n    input logic [2:0] mode_in,   // Mode input (3 bits)\n    input logic enable_in,       // Enable ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_generic_nbit_coun_gnvtjygr/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_generic_nbit_coun_gnvtjygr/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_grayscale_image_0014",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 50.1156849861145,
+    "test_time": 0.31926608085632324,
+    "response_snippet": "```systemverilog\n// File: rtl/conv3x3.sv\nmodule conv3x3 (\n    input logic          clk,               // Clock signal\n    input logic          rst_n,             // Reset signal, active low\n    input logic  [7:0]   image_data0,       // Individual pixel data inputs (8-bit each)\n    input logic  [7:0",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_grayscale_image_0_pcl6nfu6/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_grayscale_image_0_pcl6nfu6/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_image_stego_0004",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 17.181544303894043,
+    "test_time": 0.31856298446655273,
+    "response_snippet": "```systemverilog\n// File: rtl/image_stego.sv\nmodule image_stego #(\n  parameter row = 2,\n  parameter col = 2\n)(\n  input  [(row*col*8)-1:0] img_in,\n  input  [(row*col*4)-1:0] data_in,\n  input  [1:0]             bpp,\n  output [(row*col*8)-1:0] img_out\n);\n\n  genvar i;\n  generate\n    for(i = 0; i < row*c",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_image_stego_0004_cd3ok8ol/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_image_stego_0004_cd3ok8ol/src/test_runner.py"
+  },
+  {
+    "id": "cvdp_copilot_kogge_stone_adder_0007",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 55.72504210472107,
+    "test_time": 0.37120795249938965,
+    "response_snippet": "```systemverilog\n// File: rtl/kogge_stone_adder.sv\nmodule kogge_stone_adder (\n    input logic clk,   //buggy\n    input logic reset,\n    input logic [15:0] A,\n    input logic [15:0] B,\n    input logic start,\n    output logic [16:0] Sum,\n    output logic done\n);\n\n    logic [15:0] G0, G1, G2, G3;\n    l",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_kogge_stone_adder_8u4ksynn/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_kogge_stone_adder_8u4ksynn/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_line_buffer_0003",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 106.28996586799622,
+    "test_time": 10.811096668243408,
+    "response_snippet": "```systemverilog\n// File: rtl/line_buffer.sv\nmodule line_buffer #(\n    parameter NBW_DATA  = 'd8,  // Bit width of grayscale input/output data\n    parameter NS_ROW    = 'd10, // Number of rows\n    parameter NS_COLUMN = 'd8,  // Number of columns\n    parameter NBW_ROW   = 'd4,  // log2(NS_ROW). Bit w",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_line_buffer_0003_6amzk0vn/src\nplugins: anyio-4.16.0\ncollecting ... collected 64 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_line_buffer_0003_6amzk0vn/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_manchester_enc_0005",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 29.036614894866943,
+    "test_time": 120.01121473312378,
+    "response_snippet": "```systemverilog\n// File: rtl/manchester_encoder.sv\n// Manchester encoder module\nmodule manchester_encoder #(\n    parameter N = 8  // Default width of input data\n) (\n    input  logic clk_in,          // Clock input\n    input  logic rst_in,          // Active high reset input\n    input  logic enc_val",
+    "test_output_snippet": "TIMEOUT (>120s)"
+  },
+  {
+    "id": "cvdp_copilot_modified_booth_mul_0002",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 64.01577687263489,
+    "test_time": 1.262256145477295,
+    "response_snippet": "```systemverilog\n// File: rtl/signed_sequential_booth_multiplier.sv\nmodule signed_sequential_booth_multiplier #(parameter WIDTH = 8) (\n    input  wire signed [WIDTH-1:0] A,\n    input  wire signed [WIDTH-1:0] B,\n    input  wire clk,\n    input  wire rst,\n    input  wire start,\n    output reg  signed [",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_modified_booth_mu_n9ckt181/src\nplugins: anyio-4.16.0\ncollecting ... collected 5 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_modified_booth_mu_n9ckt181/src/test_runner"
+  },
+  {
+    "id": "cvdp_copilot_modified_booth_mul_0005",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 61.96154499053955,
+    "test_time": 0.3766939640045166,
+    "response_snippet": "```systemverilog\n// File: rtl/pipelined_modified_booth_multiplier.sv\nmodule pipelined_modified_booth_multiplier (\n    input clk,\n    input rst,\n    input start,\n    input signed [15:0] X,\n    input signed [15:0] Y,\n    output reg signed  [31:0] result,\n    output reg done\n);\n\n    reg signed [31:0] p",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_modified_booth_mu_733i5cou/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_modified_booth_mu_733i5cou/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_montgomery_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 19.443162202835083,
+    "test_time": 0.3950169086456299,
+    "response_snippet": "```systemverilog\n// File: rtl/montgomery_redc.sv\nmodule montgomery_redc #\n(\n    parameter N = 109,              \n    parameter R = 256,              \n    parameter R_INVERSE = 66,\n    parameter NWIDTH = $clog2(N), \n    parameter TWIDTH = $clog2(N*R)     \n)(\n    input  wire [TWIDTH-1:0] T,    \n    ou",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_montgomery_0001__2sko3f1/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_montgomery_0001__2sko3f1/src/test_runner.py::"
+  },
+  {
+    "id": "cvdp_copilot_montgomery_0002",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 62.34879684448242,
+    "test_time": 0.3529219627380371,
+    "response_snippet": "```systemverilog\n// File: rtl/montgomery_redc.sv\nmodule montgomery_mult #\n(\n    parameter N = 499,              \n    parameter R = 1024,              \n    parameter R_INVERSE = 96,\n    parameter NWIDTH = $clog2(N)\n    )(\n    input clk ,\n    input rst_n,\n    input  wire [NWIDTH-1:0] a,b, \n    input v",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_montgomery_0002_x9p7e9fs/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_montgomery_0002_x9p7e9fs/src/test_runner.py::"
+  },
+  {
+    "id": "cvdp_copilot_morse_code_0014",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 81.80559277534485,
+    "test_time": 0.40981388092041016,
+    "response_snippet": "```systemverilog\n// File: rtl/morse_encoder.sv\nmodule morse_encoder (\n    input wire [7:0] ascii_in,       // ASCII input character\n    output reg [5:0] morse_out,      // Morse code output (6 bits max for each letter)\n    output reg [3:0] morse_length    // Length of the Morse code sequence\n);\n\n   ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_morse_code_0014__1_ee10p/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_morse_code_0014__1_ee10p/src/test_runner.py::"
+  },
+  {
+    "id": "cvdp_copilot_mux_synch_0011",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 54.20938968658447,
+    "test_time": 0.3395380973815918,
+    "response_snippet": "```systemverilog\n// File: rtl/mux_synch.sv\nmodule mux_synch (\n\ninput [7:0] data_in,   \t\t\t//asynchronous data input\ninput req,                  \t\t//indicating that data is available at the data_in input\ninput dst_clk,                 \t\t//destination clock\ninput src_clk,                 \t\t//source clo",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_mux_synch_0011_m1o8ahuz/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_mux_synch_0011_m1o8ahuz/src/test_runner.py::te"
+  },
+  {
+    "id": "cvdp_copilot_prim_max_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 63.510687828063965,
+    "test_time": 2.473726987838745,
+    "response_snippet": "```systemverilog\n// File: rtl/prim_max_find.sv\nmodule prim_max_find #(\n  parameter int NumSrc = 8,\n  parameter int Width = 8,\n  // Derived parameters\n  localparam int SrcWidth = $clog2(NumSrc),\n  localparam int NumLevels = $clog2(NumSrc),\n  localparam int NumNodes = 2**(NumLevels+1)\n) (\n  input     ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_prim_max_0001_e_azn18n/src\nplugins: anyio-4.16.0\ncollecting ... collected 12 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_prim_max_0001_e_azn18n/src/test_runner.py::te"
+  },
+  {
+    "id": "cvdp_copilot_radix2_div_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 99.20871806144714,
+    "test_time": 0.6526510715484619,
+    "response_snippet": "```systemverilog\n// File: rtl/radix2_div.sv\nmodule radix2_div(\n    input            clk,\n    input            rst_n,\n    input            start,\n    input      [7:0] dividend,\n    input      [7:0] divisor,\n    output reg [7:0] quotient,\n    output reg [7:0] remainder,\n    output reg       done\n);\n\n ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_radix2_div_0001_u053ieeu/src\nplugins: anyio-4.16.0\ncollecting ... collected 3 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_radix2_div_0001_u053ieeu/src/test_runner.py:"
+  },
+  {
+    "id": "cvdp_copilot_rgb2ycbcr_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 101.52715921401978,
+    "test_time": 0.24756789207458496,
+    "response_snippet": "```systemverilog\n// File: rtl/axis_rgb2ycbcr.sv\nmodule axis_rgb2ycbcr #(\n    parameter PIXEL_WIDTH = 16,\n    parameter FIFO_DEPTH = 16\n)(\n    input  wire            aclk,\n    input  wire            aresetn,\n\n    // AXI Stream Slave Interface (Input)\n    input  wire [15:0]     s_axis_tdata,\n    input",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_rgb2ycbcr_0001_e13fq95i/src\nplugins: anyio-4.16.0\ncollecting ... collected 4 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_rgb2ycbcr_0001_e13fq95i/src/test_runner.py::t"
+  },
+  {
+    "id": "cvdp_copilot_scrambler_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 59.91979193687439,
+    "test_time": 0.6118450164794922,
+    "response_snippet": "```systemverilog\n// File: rtl/scrambler.sv\nmodule scrambler #(\n    parameter DATA_WIDTH = 128   // Width of input data\n) (\n    input  logic                  clk,        // Clock signal\n    input  logic                  rst_n,      // Active-low reset\n    input  logic [DATA_WIDTH-1:0] data_in,    // ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_scrambler_0001_g8o7x84p/src\nplugins: anyio-4.16.0\ncollecting ... collected 2 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_scrambler_0001_g8o7x84p/src/test_runner.py::t"
+  },
+  {
+    "id": "cvdp_copilot_scrambler_0009",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 99.37347483634949,
+    "test_time": 7.539546966552734,
+    "response_snippet": "```systemverilog\n// File: rtl/deinter_block.sv\nmodule deinter_block #(\n    parameter ROW_COL_WIDTH = 16,\n    parameter SUB_BLOCKS    = 4,\n    parameter DATA_WIDTH    = ROW_COL_WIDTH*ROW_COL_WIDTH,\n    parameter OUT_DATA_WIDTH= 16,\n    parameter WAIT_CYCLES   = 4\n)(\n    input  logic clk,\n    input  l",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_scrambler_0009_vfujkcpw/src\nplugins: anyio-4.16.0\ncollecting ... collected 36 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_scrambler_0009_vfujkcpw/src/test_runner.py::"
+  },
+  {
+    "id": "cvdp_copilot_signal_correlator_0015",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 11.132719039916992,
+    "test_time": 2.0808968544006348,
+    "response_snippet": "```systemverilog\n// File: rtl/signal_correlator.sv\nmodule signal_correlator(\n    input clk,\n    input reset,\n    input [7:0] input_signal,\n    input [7:0] reference_signal,\n    output reg [3:0] correlation_output // 4-bit output\n);\n\ninteger i;\nreg [3:0] sum;  \n\nalways @(posedge clk or posedge reset)",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_signal_correlator_f2e72ow1/src\nplugins: anyio-4.16.0\ncollecting ... collected 10 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_signal_correlator_f2e72ow1/src/test_runne"
+  },
+  {
+    "id": "cvdp_copilot_sobel_filter_0011",
+    "status": "pass",
+    "passed": true,
+    "gen_time": 118.09352087974548,
+    "test_time": 0.3332631587982178,
+    "response_snippet": "```systemverilog\n// File: rtl/sobel_filter.sv\nmodule sobel_filter (\n    input            clk,\n    input            rst_n,\n    input      [7:0] pixel_in,\n    input            valid_in,\n    output reg [7:0] edge_out,\n    output reg       valid_out\n);\n    // Internal signals for gradients\n    reg signe",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_sobel_filter_0011_j9vi1sgo/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_sobel_filter_0011_j9vi1sgo/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_swizzler_0014",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 57.1905460357666,
+    "test_time": 0.4206552505493164,
+    "response_snippet": "```systemverilog\n// File: rtl/swizzler.sv\n`timescale 1ns/1ps\n\nmodule swizzler #(\n    parameter int N = 8\n)(\n    input  logic clk,\n    input  logic reset,\n    input  logic [N-1:0] data_in,\n    input  logic [N*($clog2(N+1))-1:0] mapping_in,\n    input  logic config_in,\n    input  logic [2:0] operation_",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_swizzler_0014_4v9fu_y2/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_swizzler_0014_4v9fu_y2/src/test_runner.py::test"
+  }
+]

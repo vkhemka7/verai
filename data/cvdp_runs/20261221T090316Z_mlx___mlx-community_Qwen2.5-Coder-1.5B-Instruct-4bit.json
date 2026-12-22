@@ -1,0 +1,247 @@
+[
+  {
+    "id": "cvdp_copilot_32_bit_Brent_Kung_PP_adder_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 1.3901278972625732
+  },
+  {
+    "id": "cvdp_copilot_64b66b_encoder_0005",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.411513090133667
+  },
+  {
+    "id": "cvdp_copilot_Carry_Lookahead_Adder_0005",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.31984996795654297
+  },
+  {
+    "id": "cvdp_copilot_String_to_ASCII_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.30994582176208496
+  },
+  {
+    "id": "cvdp_copilot_apb_dsp_op_0002",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3246779441833496
+  },
+  {
+    "id": "cvdp_copilot_arithmetic_progression_generator_0015",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.32704615592956543
+  },
+  {
+    "id": "cvdp_copilot_axi_alu_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.31368589401245117
+  },
+  {
+    "id": "cvdp_copilot_cache_lru_0022",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3383901119232178
+  },
+  {
+    "id": "cvdp_copilot_caesar_cipher_0024",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3113729953765869
+  },
+  {
+    "id": "cvdp_copilot_cdc_pulse_synchronizer_0004",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3098561763763428
+  },
+  {
+    "id": "cvdp_copilot_coffee_machine_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3536949157714844
+  },
+  {
+    "id": "cvdp_copilot_data_serializer_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.32587599754333496
+  },
+  {
+    "id": "cvdp_copilot_filo_0033",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.32236289978027344
+  },
+  {
+    "id": "cvdp_copilot_fsm_seq_detector_0023",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3430912494659424
+  },
+  {
+    "id": "cvdp_copilot_galois_encryption_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3293790817260742
+  },
+  {
+    "id": "cvdp_copilot_generic_nbit_counter_0036",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3107719421386719
+  },
+  {
+    "id": "cvdp_copilot_grayscale_image_0014",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.32128095626831055
+  },
+  {
+    "id": "cvdp_copilot_image_stego_0004",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.31212401390075684
+  },
+  {
+    "id": "cvdp_copilot_kogge_stone_adder_0007",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.35340380668640137
+  },
+  {
+    "id": "cvdp_copilot_line_buffer_0003",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3262510299682617
+  },
+  {
+    "id": "cvdp_copilot_manchester_enc_0005",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3911309242248535
+  },
+  {
+    "id": "cvdp_copilot_modified_booth_mul_0002",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.31104588508605957
+  },
+  {
+    "id": "cvdp_copilot_modified_booth_mul_0005",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.31005430221557617
+  },
+  {
+    "id": "cvdp_copilot_montgomery_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3112189769744873
+  },
+  {
+    "id": "cvdp_copilot_montgomery_0002",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.32759594917297363
+  },
+  {
+    "id": "cvdp_copilot_morse_code_0014",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.30954813957214355
+  },
+  {
+    "id": "cvdp_copilot_mux_synch_0011",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3096771240234375
+  },
+  {
+    "id": "cvdp_copilot_prim_max_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3124549388885498
+  },
+  {
+    "id": "cvdp_copilot_radix2_div_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3143589496612549
+  },
+  {
+    "id": "cvdp_copilot_rgb2ycbcr_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3382608890533447
+  },
+  {
+    "id": "cvdp_copilot_scrambler_0001",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.3314368724822998
+  },
+  {
+    "id": "cvdp_copilot_scrambler_0009",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.31043195724487305
+  },
+  {
+    "id": "cvdp_copilot_signal_correlator_0015",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.33760523796081543
+  },
+  {
+    "id": "cvdp_copilot_sobel_filter_0011",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.31041789054870605
+  },
+  {
+    "id": "cvdp_copilot_swizzler_0014",
+    "status": "model_error",
+    "error": "[load_safetensors] Failed to open file adapters/qwen1.5b-v2/adapters.safetensors",
+    "passed": false,
+    "gen_time": 0.34255099296569824
+  }
+]

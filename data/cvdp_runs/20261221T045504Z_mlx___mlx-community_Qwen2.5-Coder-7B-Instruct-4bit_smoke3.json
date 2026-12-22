@@ -1,0 +1,29 @@
+[
+  {
+    "id": "cvdp_copilot_32_bit_Brent_Kung_PP_adder_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 80.1058418750763,
+    "test_time": 2.2012228965759277,
+    "response_snippet": "```systemverilog\n// File: rtl/brent_kung_adder.sv\nmodule brent_kung_adder(\n    input  logic [31:0] a,\n    input  logic [31:0] b,\n    input  logic carry_in,\n    output logic [31:0] sum,\n    output logic carry_out\n);\n    logic [31:0] P1, G1;\n    logic [32:1] C;\n    logic [15:0] G2, P2;\n    logic [7:0]",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_32_bit_Brent_Kung_di6zqvog/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_32_bit_Brent_Kung_di6zqvog/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_64b66b_encoder_0005",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 22.31418776512146,
+    "test_time": 0.38463878631591797,
+    "response_snippet": "```systemverilog\n// File: rtl/encoder_64b66b.sv\nmodule encoder_64b66b (\n    input  logic         clk_in,              // Clock signal\n    input  logic         rst_in,              // Asynchronous reset (active high)\n    input  logic [63:0]  encoder_data_in,     // 64-bit data input\n    input  logic ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_64b66b_encoder_00_vvwivlre/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_64b66b_encoder_00_vvwivlre/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_Carry_Lookahead_Adder_0005",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 99.84537768363953,
+    "test_time": 0.3834569454193115,
+    "response_snippet": "```systemverilog\n// File: rtl/pipelined_adder_32bit.sv\nmodule pipelined_adder_32bit (\n    input clk,       // Synchronous to posedge of clk \n    input reset,     // Synchronous active high reset\n    input [31:0] A,  // 32 bit operand for addition  \n    input [31:0] B,  // 32 bit operand for addition",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_Carry_Lookahead_A_06vdro6v/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_Carry_Lookahead_A_06vdro6v/src/test_runner."
+  }
+]

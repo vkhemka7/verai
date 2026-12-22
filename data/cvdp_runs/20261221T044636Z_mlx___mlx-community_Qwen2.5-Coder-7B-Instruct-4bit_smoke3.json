@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cvdp_copilot_32_bit_Brent_Kung_PP_adder_0001",
+    "status": "model_error",
+    "error": "No module named 'mlx_lm'",
+    "passed": false,
+    "gen_time": 4.887580871582031e-05
+  },
+  {
+    "id": "cvdp_copilot_64b66b_encoder_0005",
+    "status": "model_error",
+    "error": "No module named 'mlx_lm'",
+    "passed": false,
+    "gen_time": 2.7179718017578125e-05
+  },
+  {
+    "id": "cvdp_copilot_Carry_Lookahead_Adder_0005",
+    "status": "model_error",
+    "error": "No module named 'mlx_lm'",
+    "passed": false,
+    "gen_time": 2.2172927856445312e-05
+  }
+]

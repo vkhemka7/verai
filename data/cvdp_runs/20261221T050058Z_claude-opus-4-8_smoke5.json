@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cvdp_copilot_32_bit_Brent_Kung_PP_adder_0001",
+    "status": "pass",
+    "passed": true,
+    "gen_time": 15.909019947052002,
+    "test_time": 0.32257986068725586,
+    "response_snippet": "```systemverilog\n// File: rtl/brent_kung_adder.sv\nmodule brent_kung_adder(\n    input  logic [31:0] a,\n    input  logic [31:0] b,\n    input  logic carry_in,\n    output logic [31:0] sum,\n    output logic carry_out\n);\n    logic [31:0] P1, G1;\n    logic [32:1] C;\n    logic [15:0] G2, P2;\n    logic [7:0]",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_32_bit_Brent_Kung_bl8fav5p/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_32_bit_Brent_Kung_bl8fav5p/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_64b66b_encoder_0005",
+    "status": "pass",
+    "passed": true,
+    "gen_time": 4.692096948623657,
+    "test_time": 0.3301839828491211,
+    "response_snippet": "```systemverilog\n// File: rtl/encoder_64b66b.sv\nmodule encoder_64b66b (\n    input  logic         clk_in,              // Clock signal\n    input  logic         rst_in,              // Asynchronous reset (active high)\n    input  logic [63:0]  encoder_data_in,     // 64-bit data input\n    input  logic ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_64b66b_encoder_00_1dxflv0t/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_64b66b_encoder_00_1dxflv0t/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_Carry_Lookahead_Adder_0005",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 22.839823961257935,
+    "test_time": 0.33989691734313965,
+    "response_snippet": "Looking at the bugs:\n\n1. **Done timing**: CLA latches combinationally-computed sum in one clock. But the carry `C` is registered (takes a clock), so sum `S1 = P ^ C` uses stale carry. The CLA should compute combinationally and latch once. Fix: make `C` combinational, latch S/carry in one clock. This",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_Carry_Lookahead_A_pmvfodw8/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_Carry_Lookahead_A_pmvfodw8/src/test_runner."
+  },
+  {
+    "id": "cvdp_copilot_String_to_ASCII_0001",
+    "status": "pass",
+    "passed": true,
+    "gen_time": 11.109808921813965,
+    "test_time": 1.7183058261871338,
+    "response_snippet": "```systemverilog\n// File: rtl/String_to_ASCII_Converter.sv\nmodule String_to_ASCII_Converter (\n    input wire clk,                       // Clock signal\n    input wire reset,                     // Reset signal\n    input wire start,                     // Start conversion\n    input wire [7:0] char_in",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_String_to_ASCII_0_rcdks4i0/src\nplugins: anyio-4.16.0\ncollecting ... collected 10 items\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_String_to_ASCII_0_rcdks4i0/src/test_runne"
+  },
+  {
+    "id": "cvdp_copilot_apb_dsp_op_0002",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 29.062013864517212,
+    "test_time": 0.35571813583374023,
+    "response_snippet": "```systemverilog\n// File: rtl/apb_dsp_op.sv\n// APB DSP Operation Module\nmodule apb_dsp_op #(\n    parameter ADDR_WIDTH = 'd8,\n    parameter DATA_WIDTH = 'd32\n) (\n    input  logic                  clk_dsp,    // Faster clock to DSP operation\n    input  logic                  en_clk_dsp, // Enable DSP ",
+    "test_output_snippet": "============================= test session starts ==============================\nplatform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayak/verai/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_apb_dsp_op_0002_aque4ard/src\nplugins: anyio-4.16.0\ncollecting ... collected 1 item\n\n../../../../../../../var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_apb_dsp_op_0002_aque4ard/src/test_runner.py::"
+  }
+]

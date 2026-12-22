@@ -1,0 +1,29 @@
+[
+  {
+    "id": "cvdp_copilot_32_bit_Brent_Kung_PP_adder_0001",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 79.96169686317444,
+    "test_time": 0.25476670265197754,
+    "response_snippet": "```systemverilog\n// File: rtl/brent_kung_adder.sv\nmodule brent_kung_adder(\n    input  logic [31:0] a,\n    input  logic [31:0] b,\n    input  logic carry_in,\n    output logic [31:0] sum,\n    output logic carry_out\n);\n    logic [31:0] P1, G1;\n    logic [32:1] C;\n    logic [15:0] G2, P2;\n    logic [7:0]",
+    "test_output_snippet": "ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]\npython -m pytest: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_32_bit_Brent_Kung_zcbnux9j/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_64b66b_encoder_0005",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 22.376034259796143,
+    "test_time": 0.19469618797302246,
+    "response_snippet": "```systemverilog\n// File: rtl/encoder_64b66b.sv\nmodule encoder_64b66b (\n    input  logic         clk_in,              // Clock signal\n    input  logic         rst_in,              // Asynchronous reset (active high)\n    input  logic [63:0]  encoder_data_in,     // 64-bit data input\n    input  logic ",
+    "test_output_snippet": "ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]\npython -m pytest: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_64b66b_encoder_00_e8b2n4ki/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_Carry_Lookahead_Adder_0005",
+    "status": "fail",
+    "passed": false,
+    "gen_time": 101.16163921356201,
+    "test_time": 0.21251487731933594,
+    "response_snippet": "```systemverilog\n// File: rtl/pipelined_adder_32bit.sv\nmodule pipelined_adder_32bit (\n    input clk,       // Synchronous to posedge of clk \n    input reset,     // Synchronous active high reset\n    input [31:0] A,  // 32 bit operand for addition  \n    input [31:0] B,  // 32 bit operand for addition",
+    "test_output_snippet": "ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]\npython -m pytest: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_Carry_Lookahead_A_53lrn9jr/src\n\n"
+  }
+]

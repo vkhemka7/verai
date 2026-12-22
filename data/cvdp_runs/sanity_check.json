@@ -1,0 +1,212 @@
+[
+  {
+    "id": "cvdp_copilot_32_bit_Brent_Kung_PP_adder_0001",
+    "buggy_passed": false,
+    "elapsed": 0.19308066368103027,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_32_bit_Brent_Kung_7fleow9a/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_64b66b_encoder_0005",
+    "buggy_passed": false,
+    "elapsed": 0.11519598960876465,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_64b66b_encoder_00_652s1iom/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_Carry_Lookahead_Adder_0005",
+    "buggy_passed": false,
+    "elapsed": 0.11435079574584961,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_Carry_Lookahead_A_8dovmskx/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_String_to_ASCII_0001",
+    "buggy_passed": false,
+    "elapsed": 0.11811208724975586,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_String_to_ASCII_0_mo_hxnp7/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_apb_dsp_op_0002",
+    "buggy_passed": false,
+    "elapsed": 0.11514496803283691,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_apb_dsp_op_0002_s503452s/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_arithmetic_progression_generator_0015",
+    "buggy_passed": false,
+    "elapsed": 0.11671304702758789,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_arithmetic_progre_la1og9s2/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_axi_alu_0001",
+    "buggy_passed": false,
+    "elapsed": 0.11617016792297363,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_axi_alu_0001_3s24uiii/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_cache_lru_0022",
+    "buggy_passed": false,
+    "elapsed": 0.12147903442382812,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_cache_lru_0022_nhjrdt90/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_caesar_cipher_0024",
+    "buggy_passed": false,
+    "elapsed": 0.11474895477294922,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_caesar_cipher_002_6t2g_q3y/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_cdc_pulse_synchronizer_0004",
+    "buggy_passed": false,
+    "elapsed": 0.11643314361572266,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_cdc_pulse_synchro_l3setcu0/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_coffee_machine_0001",
+    "buggy_passed": false,
+    "elapsed": 0.11480188369750977,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_coffee_machine_00_ra5r5_n0/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_data_serializer_0001",
+    "buggy_passed": false,
+    "elapsed": 0.11701178550720215,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_data_serializer_0_0_ougiqq/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_filo_0033",
+    "buggy_passed": false,
+    "elapsed": 0.11876106262207031,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_filo_0033_239yutf5/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_fsm_seq_detector_0023",
+    "buggy_passed": false,
+    "elapsed": 0.11387276649475098,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_fsm_seq_detector__5tltzoba/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_galois_encryption_0001",
+    "buggy_passed": false,
+    "elapsed": 0.1159050464630127,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_galois_encryption_z2fsvlzk/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_generic_nbit_counter_0036",
+    "buggy_passed": false,
+    "elapsed": 0.11632418632507324,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_generic_nbit_coun_l730uu59/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_grayscale_image_0014",
+    "buggy_passed": false,
+    "elapsed": 0.11822891235351562,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_grayscale_image_0_2y6z1yd8/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_image_stego_0004",
+    "buggy_passed": false,
+    "elapsed": 0.11681199073791504,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_image_stego_0004_svhfkxuc/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_kogge_stone_adder_0007",
+    "buggy_passed": false,
+    "elapsed": 0.11495280265808105,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_kogge_stone_adder_vmk_3rjl/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_line_buffer_0003",
+    "buggy_passed": false,
+    "elapsed": 0.11457204818725586,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_line_buffer_0003__d2sqrpt/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_manchester_enc_0005",
+    "buggy_passed": false,
+    "elapsed": 0.11539387702941895,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_manchester_enc_00_5erembfj/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_modified_booth_mul_0002",
+    "buggy_passed": false,
+    "elapsed": 0.11777901649475098,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_modified_booth_mu_dr43kk3q/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_modified_booth_mul_0005",
+    "buggy_passed": false,
+    "elapsed": 0.11875391006469727,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_modified_booth_mu_decueo_1/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_montgomery_0001",
+    "buggy_passed": false,
+    "elapsed": 0.11453008651733398,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_montgomery_0001_yh4mvnyj/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_montgomery_0002",
+    "buggy_passed": false,
+    "elapsed": 0.11642289161682129,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_montgomery_0002_6v9c0x3i/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_morse_code_0014",
+    "buggy_passed": false,
+    "elapsed": 0.11636090278625488,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_morse_code_0014_3ojn_9b4/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_mux_synch_0011",
+    "buggy_passed": false,
+    "elapsed": 0.11831116676330566,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_mux_synch_0011_1pq55bgu/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_prim_max_0001",
+    "buggy_passed": false,
+    "elapsed": 0.1167440414428711,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_prim_max_0001_t00ala94/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_radix2_div_0001",
+    "buggy_passed": false,
+    "elapsed": 0.11712408065795898,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_radix2_div_0001_kdejih_0/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_rgb2ycbcr_0001",
+    "buggy_passed": false,
+    "elapsed": 0.11391091346740723,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_rgb2ycbcr_0001_xla3qf8v/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_scrambler_0001",
+    "buggy_passed": false,
+    "elapsed": 0.11666297912597656,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_scrambler_0001_dnsoug5_/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_scrambler_0009",
+    "buggy_passed": false,
+    "elapsed": 0.11526179313659668,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_scrambler_0009__obr9kb4/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_signal_correlator_0015",
+    "buggy_passed": false,
+    "elapsed": 0.11503720283508301,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_signal_correlator_wlxngmaa/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_sobel_filter_0011",
+    "buggy_passed": false,
+    "elapsed": 0.12075519561767578,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_sobel_filter_0011_w9mwc8gr/src\n\n"
+  },
+  {
+    "id": "cvdp_copilot_swizzler_0014",
+    "buggy_passed": false,
+    "elapsed": 0.11507987976074219,
+    "output_snippet": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=90\n  inifile: None\n  rootdir: /var/folders/n2/4gvhgc155yg7p1cl84d18wf40000gn/T/cvdp_cvdp_copilot_swizzler_0014__9nsihd7/src\n\n"
+  }
+]

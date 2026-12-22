@@ -1,5 +1,20 @@
 # VerAI Fine-tune Results
 
+---
+
+## CVDP Benchmark (cid016 Debugging, 35 problems)
+
+| Model | CVDP pass@1 | VerAI pass@1 |
+|-------|-------------|--------------|
+| FT 1.5B (qwen1.5b-v1) | 0.0% (0/35) | 61.8% (230/372) |
+| FT 7B 600 (qwen7b-v1-resumed2) | 2.9% (1/35) | 71.0% (264/372) |
+| Base 7B | 5.7% (2/35) | 59.9% (223/372) |
+| Claude Opus 4.8 | **65.7% (23/35)** | 96.0% (357/372) |
+
+Fine-tuning on VerAI does not transfer to CVDP. FT 7B 600 (71% on VerAI) drops to 2.9% on CVDP — below the base model (5.7%). CVDP problems are production-grade RTL with multiple interacting bugs; VerAI uses single-site mutation bugs. See `results/cvdp_results.md` for per-problem breakdown and fairness analysis.
+
+---
+
 ## Summary (all models, pass@1 micro)
 
 | Model | pass@1 (micro) | pass@1 (macro) |
