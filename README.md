@@ -66,7 +66,7 @@ See [`results/cvdp_results.md`](results/cvdp_results.md) for per-problem breakdo
 ## Pipeline
 
 ```
-         Raw Verilog modules (VerilogEval)
+         Raw Verilog modules (OpenRTLSet)
                     │
            Mutation injection           ← 7 operators, deterministic
                     │
@@ -81,7 +81,8 @@ See [`results/cvdp_results.md`](results/cvdp_results.md) for per-problem breakdo
 
 ### Bug injection
 
-Seven mutation operators are applied to reference Verilog modules:
+Seven mutation operators are applied: five to OpenRTLSet modules for training, all seven to
+VerilogEval reference solutions for the test set:
 
 | Operator | What it does |
 |----------|-------------|
@@ -109,8 +110,8 @@ Failure categories: `no_code`, `compile_fail`, `identical` (copy-paste), `sim_fa
 | Method | LoRA (mlx-lm) | LoRA (mlx-lm) |
 | Rank / layers | 8 / 16 | 8 / 16 |
 | Optimizer | Adam, lr=2e-5 | Adam, lr=2e-5 |
-| Batch / iters | 4 / 600 | 4 / 600 |
-| Train examples | ~3,200 | ~3,200 |
+| Batch / iters | 2 / 600 | 4 / 600 |
+| Training pairs | 7,500 (7,125 train, 375 validation) | 7,500 (7,125 train, 375 validation) |
 | Hardware | M4 MacBook (mlx, 4-bit) | M4 MacBook (mlx, 4-bit) |
 | Time | ~2 hrs | ~40 min |
 
@@ -129,7 +130,7 @@ Failure categories: `no_code`, `compile_fail`, `identical` (copy-paste), `sim_fa
 3. **Testbench leakage potential.** The eval uses the same testbenches as VerilogEval-Human.
    Models trained on web code may have partial exposure to these modules.
 
-4. **Small training set.** ~3,200 examples across 5 operators. More diverse data and operators
+4. **Small training set.** 7,500 pairs across 5 operators. More diverse data and operators
    would improve generalization.
 
 5. **4-bit quantization.** Models run in 4-bit for Apple Silicon compatibility. Full-precision
