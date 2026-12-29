@@ -113,7 +113,7 @@ Failure categories: `no_code`, `compile_fail`, `identical` (copy-paste), `sim_fa
 | Batch / iters | 2 / 600 | 4 / 600 |
 | Training pairs | 7,500 (7,125 train, 375 validation) | 7,500 (7,125 train, 375 validation) |
 | Hardware | M4 MacBook (mlx, 4-bit) | M4 MacBook (mlx, 4-bit) |
-| Time | ~2 hrs | ~40 min |
+| Training time (excl. validation) | ~6 hrs | ~40 min |
 
 ---
 
